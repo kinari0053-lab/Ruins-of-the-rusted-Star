@@ -1,0 +1,22 @@
+{
+  "ruins": {"sky": ["#06151a", "#103332", "#1d4a3e"], "far": "#0f2b2a", "mid": "#17332d", "stone": "#4a554d", "top": "#4f8a4a", "acc": "#38e6a8", "moss": 1, "kind": "arches"},
+  "factory": {"sky": ["#0c0b0c", "#241a14", "#452a18"], "far": "#1f1712", "mid": "#30221a", "stone": "#4b433d", "top": "#a5703f", "acc": "#ff9b45", "moss": 0, "kind": "factory"},
+  "city": {"sky": ["#0a1118", "#1e2c36", "#4a3b34"], "far": "#16212a", "mid": "#222c31", "stone": "#4c5052", "top": "#9a7354", "acc": "#6fe0e8", "moss": 0.3, "kind": "city"},
+  "reactor": {"sky": ["#05090b", "#0b2325", "#20403a"], "far": "#0b1c1e", "mid": "#13292a", "stone": "#39474a", "top": "#6f9c97", "acc": "#3dfbe0", "moss": 0, "kind": "reactor"},
+  "nest": {"sky": ["#0b0812", "#1c132a", "#1f3330"], "far": "#181024", "mid": "#211a2b", "stone": "#47404a", "top": "#7b6a9a", "acc": "#c58bff", "moss": 0.6, "kind": "cave"},
+  "temple": {"sky": ["#0a1b36", "#245a74", "#c08a62"], "far": "#2a5066", "mid": "#35505a", "stone": "#7a827d", "top": "#d6b77a", "acc": "#aef4ff", "moss": 0.2, "kind": "sky"},
+  "mine": {"sky": ["#030405", "#0c0f12", "#1a1612"], "far": "#101215", "mid": "#1c1915", "stone": "#3f3a35", "top": "#776450", "acc": "#4fc8ff", "moss": 0.1, "kind": "mine"},
+  "fort": {"sky": ["#0d0709", "#24121a", "#43201c"], "far": "#1c1015", "mid": "#2a191c", "stone": "#484248", "top": "#8e5a4a", "acc": "#ff4f6a", "moss": 0, "kind": "fort"},
+  "central": {"sky": ["#040b10", "#0a2630", "#164a4c"], "far": "#0c212a", "mid": "#132b33", "stone": "#3d484d", "top": "#5fa89c", "acc": "#48ffd0", "moss": 0.25, "kind": "city"},
+  "heart": {"sky": ["#030305", "#10121f", "#1b3238"], "far": "#0c1018", "mid": "#141b25", "stone": "#3a4048", "top": "#c09860", "acc": "#5affe0", "moss": 0, "kind": "heart"},
+  "arsenal": {"sky": ["#0d0b08", "#2a2012", "#5a3a18"], "far": "#201a10", "mid": "#2e2416", "stone": "#4c4638", "top": "#b0903a", "acc": "#ffc23a", "moss": 0, "kind": "arsenal"},
+  "flooded": {"sky": ["#020b12", "#063040", "#0f5a68"], "far": "#07303e", "mid": "#0c3a42", "stone": "#3a5a5e", "top": "#5ac0b0", "acc": "#6fe8ff", "moss": 0.7, "kind": "flooded"},
+  "furnace": {"sky": ["#0a0302", "#2c0c04", "#6a220a"], "far": "#240d06", "mid": "#341408", "stone": "#4a3430", "top": "#d0602a", "acc": "#ff6a1f", "moss": 0, "kind": "furnace"},
+  "treecity": {"sky": ["#06120a", "#143018", "#4a5a24"], "far": "#122a16", "mid": "#1e3418", "stone": "#46503a", "top": "#8ab84a", "acc": "#c8ff70", "moss": 1, "kind": "treecity"},
+  "breeding": {"sky": ["#12040c", "#2c0c22", "#3a2a1c"], "far": "#220c1c", "mid": "#301426", "stone": "#503a44", "top": "#a05a80", "acc": "#ff7ab8", "moss": 0.4, "kind": "breeding"},
+  "corridor": {"sky": ["#1a1438", "#6a4a78", "#e8a070"], "far": "#5a4a70", "mid": "#4a4460", "stone": "#8a8490", "top": "#e8c890", "acc": "#ffe0b0", "moss": 0.15, "kind": "corridor"},
+  "control": {"sky": ["#02060e", "#08182e", "#10324a"], "far": "#0a1628", "mid": "#10223a", "stone": "#38465a", "top": "#6aa8e0", "acc": "#4fc8ff", "moss": 0, "kind": "control"},
+  "frozen": {"sky": ["#0c0a18", "#221c3a", "#4a3a5a"], "far": "#1c1830", "mid": "#2a2440", "stone": "#4a465a", "top": "#a898c8", "acc": "#c98cff", "moss": 0.15, "kind": "frozen"},
+  "aegis": {"sky": ["#05060e", "#14182e", "#302e48"], "far": "#12162a", "mid": "#1c2038", "stone": "#44485a", "top": "#d0b060", "acc": "#a8b8ff", "moss": 0, "kind": "aegis"},
+  "path": {"sky": ["#020203", "#0a0e18", "#10303a"], "far": "#080e16", "mid": "#101822", "stone": "#343c46", "top": "#d8b060", "acc": "#48ffd0", "moss": 0, "kind": "path"}
+}

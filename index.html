@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>錆星の遺構 — Ruins of the Rusted Star</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="title" class="screen">
+  <div class="sub">RUINS OF THE RUSTED STAR</div>
+  <h1>錆星の遺構</h1>
+  <p class="note">滅びた機械文明の深淵へ。銅の剣ひとつで、二十の階層を踏破せよ。</p>
+  <div class="row"><button class="btn" id="btnStart">探索を始める</button><button class="btn" id="btnCodex">敵キャラクター図鑑</button><button class="btn" id="btnHelp">操作説明</button></div>
+  <p class="note" id="best"></p>
+</div>
+<div id="help" class="screen dim">
+  <h2>操作説明</h2>
+  <div class="panel">
+    <b>PC</b>　A/D・←→：移動　Space/W：ジャンプ　Shift/K/右クリック：移動スキル1　E：移動スキル2<br>
+    マウス：攻撃方向　左クリック(長押し)：攻撃　Esc：ポーズ<br>
+    <b>スマートフォン（横向き）</b>　左側：移動スティック<br>
+    右側：攻撃スティック（倒した方向へ連続攻撃、タップで正面）　跳ボタン・移動スキルボタン<br>
+    <b>武器</b>　長押しで溜める武器（圧縮系・キャノン）は離すと放つ。チェーンソーは過熱に注意。<br>
+    <b>攻略</b>　敵の赤や橙の予告を見て避ける。剣は敵弾も斬り落とせる。<br>
+    敵の攻撃は移動スキルでかわす（無敵時間はスキルごとに違う）。装甲虫の正面は硬いので、背後か上から。<br>
+    <b>移動スキル</b>　開始時に1つ選ぶ。第3・5・7…19層の踏破後にも取得でき、装備は2つまで。<br>
+    照準するスキルはマウスの方向へ。スマホはボタンを押したままドラッグで照準し、離して発動（軽く押すと攻撃・移動スティックの方向）。<br>
+    残像移動は移動入力の方向（なければ後方）へ。2枠の並びはポーズ画面で入れ替えられる。
+  </div>
+  <button class="btn" data-back="title">戻る</button>
+</div>
+<div id="codex" class="screen">
+  <div id="codexList">
+    <div class="sub">FIELD SURVEY ARCHIVE</div><h2>敵キャラクター図鑑</h2>
+    <p class="note">遺構で観察された機械と古き生命についての調査記録。内容は研究者の推測を含む。<br><b id="codexCount"></b></p>
+    <div id="codexTabs"><button data-f="all">すべて</button><button data-f="機械型">機械型</button><button data-f="生物型">生物型</button><button data-f="守護者">守護者</button></div>
+    <div id="codexGrid"></div>
+    <button class="btn" id="codexClose">ホームに戻る</button>
+  </div>
+  <div id="codexDetail" hidden>
+    <div class="leaf">
+      <div class="side"><small id="entryNo"></small><canvas id="entryArt" width="480" height="360"></canvas><h2 id="entryName"></h2><div id="entryMeta"></div></div>
+      <div id="entryText"></div>
+    </div>
+    <div class="row"><button class="btn" id="entryPrev">◀ 前</button><button class="btn" id="entryBack">一覧へ</button><button class="btn" id="entryNext">次 ▶</button></div>
+  </div>
+</div>
+<div id="upgrade" class="screen dim scroll"><h2 id="upTitle"></h2><p class="note" id="upSub"></p><div id="cards"></div><div class="row"><button class="btn small" id="btnSkip">スキルは取らずに進む</button><button class="btn small" id="btnCheck">現在の装備・能力を確認</button></div></div>
+<div id="info" class="screen dim scroll"><h2>装備と能力</h2><div class="panel wide" id="infoBody"></div><button class="btn" id="infoBack">選択に戻る</button></div>
+<div id="swap" class="screen dim scroll"><h2>装備の交換</h2><div id="cards2"></div><div class="row"><button class="btn" id="swapYes">交換する</button><button class="btn" id="swapNo">選び直す</button></div></div>
+<div id="skillswap" class="screen dim scroll"><h2>移動スキルの交換</h2><div class="row"><button class="btn" id="skSwap0"></button><button class="btn" id="skSwap1"></button></div><div class="row"><button class="btn" id="skKeep">取得しない</button><button class="btn" id="skBack">選び直す</button></div><div id="skillCmp"></div></div>
+<div id="pause" class="screen dim scroll">
+  <h2>ポーズ</h2>
+  <div class="panel wide" id="pauseInfo"></div>
+  <label>全体音量 <input type="range" id="volMaster" min="0" max="100" value="70"></label>
+  <label>効果音　 <input type="range" id="volSfx" min="0" max="100" value="80"></label>
+  <label>BGM　　 <input type="range" id="volBgm" min="0" max="100" value="55"></label>
+  <div class="row"><button class="btn" id="btnResume">再開</button><button class="btn" id="btnControls">操作設定</button><button class="btn" id="btnQuit">タイトルへ</button></div>
+</div>
+<div id="over" class="screen dim scroll"><h2>探索者は倒れた…</h2><div class="panel wide" id="overInfo"></div><div class="row"><button class="btn" id="btnRetry">最初から挑む</button><button class="btn" data-back="title">タイトルへ</button></div></div>
+<div id="clear" class="screen scroll"><div class="sub">THE CORE HAS FALLEN SILENT</div><h1>踏破</h1><p class="note">古代文明の心臓は永い眠りにつき、空に錆星の光が戻った。</p><div class="panel wide" id="clearInfo"></div><button class="btn" data-back="title">タイトルへ</button></div>
+<div id="ctledit" class="screen">
+  <div id="ctlLayer"></div>
+  <div id="ctlPanel">
+    <div class="ctlRow"><b>操作設定</b><span>丸をドラッグして移動</span><button class="chip" id="ctlDock">パネル上下</button></div>
+    <div class="ctlRow" id="ctlChips"></div>
+    <div class="ctlRow"><b id="ctlName"></b>
+      <label>大きさ <input type="range" id="ctlSize" min="60" max="170" step="5"><i id="ctlSizeV"></i></label>
+      <label>濃さ <input type="range" id="ctlAlpha" min="20" max="180" step="5"><i id="ctlAlphaV"></i></label></div>
+    <div class="ctlRow"><span>微調整</span><button class="chip" data-nudge="-1,0">←</button><button class="chip" data-nudge="0,-1">↑</button><button class="chip" data-nudge="0,1">↓</button><button class="chip" data-nudge="1,0">→</button>
+      <button class="chip main" id="ctlSave">保存</button><button class="chip" id="ctlReset">初期配置に戻す</button><button class="chip" id="ctlClose">閉じる</button></div>
+    <div id="ctlMsg"></div>
+  </div>
+</div>
+<button class="icobtn" id="btnPause" aria-label="ポーズ">Ⅱ</button>
+<button class="icobtn" id="btnMute" aria-label="ミュート">♪</button>
+<div id="rotate"><i>▯</i><h2>端末を横向きにしてください</h2></div>
+<div id="boot"><h2 id="bootTitle">読み込み中…</h2><p id="bootText"></p><pre id="bootDetail"></pre></div>
+<noscript>このゲームには JavaScript が必要です。</noscript>
+<script>
+/* ES Modules と JSON は file:// では読み込めないため、直接開いた場合は手順を表示する */
+if(location.protocol==='file:'){
+  document.getElementById('bootTitle').textContent='このままでは起動できません';
+  document.getElementById('bootText').textContent='index.html を直接開くと、ブラウザの制限でファイルを読み込めません。ローカルサーバーを使うか、GitHub Pages で公開して開いてください。';
+  document.getElementById('bootDetail').textContent='例）このフォルダで次を実行し、http://localhost:8000/ を開く\n  python -m http.server 8000';
+}
+</script>
+<script type="module" src="./js/boot.js"></script>
+</body>
+</html>

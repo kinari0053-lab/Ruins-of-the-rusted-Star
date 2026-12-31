@@ -1,0 +1,22 @@
+[
+  {"name": "苔むした古代遺跡", "theme": "ruins", "w": 2600, "pits": [[1150, 100]], "foes": {"scout": 2, "soldier": 2, "golem": 1, "beast": 1}},
+  {"name": "歯車の地下工場", "theme": "factory", "w": 1440, "boss": "grinder", "gim": "conveyor"},
+  {"name": "崩壊した蒸気都市", "theme": "city", "w": 2900, "pits": [[780, 110], [1900, 130]], "gim": "vent", "foes": {"scout": 3, "soldier": 2, "turret": 2, "drone": 2, "golem": 1}},
+  {"name": "巨大機械の動力炉", "theme": "reactor", "w": 1440, "boss": "forge", "gim": "pulse"},
+  {"name": "古代生物の巣窟", "theme": "nest", "w": 2900, "pits": [[900, 100], [1750, 120]], "gim": "bounce", "foes": {"beast": 3, "insect": 2, "lurker": 3, "ptero": 2}},
+  {"name": "空中機械神殿", "theme": "temple", "w": 1440, "boss": "zephyr", "gim": "moving"},
+  {"name": "深淵の廃坑", "theme": "mine", "w": 3000, "pits": [[700, 120], [1500, 110], [2300, 130]], "gim": "rocks", "foes": {"lurker": 3, "mbeast": 2, "insect": 2, "soldier": 2, "drone": 2, "golem": 1}},
+  {"name": "古代文明の防衛施設", "theme": "fort", "w": 1440, "boss": "bastion", "gim": "laser"},
+  {"name": "忘れられた中枢都市", "theme": "central", "w": 3200, "pits": [[850, 140], [1800, 130], [2500, 120]], "gim": "moving", "laser": true, "foes": {"soldier": 3, "turret": 2, "drone": 2, "mbeast": 2, "golem": 2, "ptero": 2, "sniperbot": 1}},
+  {"name": "廃棄された兵器工廠", "theme": "arsenal", "w": 1440, "boss": "tyrant", "gim": "conveyor"},
+  {"name": "地下水没遺跡", "theme": "flooded", "w": 3000, "pits": [[760, 110], [1680, 130], [2350, 100]], "gim": "water", "foes": {"diver": 4, "soldier": 2, "lurker": 2, "sporeling": 2, "insect": 1}},
+  {"name": "深層蒸気炉", "theme": "furnace", "w": 1440, "boss": "serpent", "gim": "pulse"},
+  {"name": "巨大樹に侵食された機械都市", "theme": "treecity", "w": 3100, "pits": [[1000, 120], [2100, 130]], "gim": "spores", "foes": {"sporeling": 3, "beast": 2, "insect": 2, "sniperbot": 2, "bomber": 3}},
+  {"name": "古代生物の繁殖地", "theme": "breeding", "w": 1440, "boss": "brood", "gim": "bounce"},
+  {"name": "崩壊した天空回廊", "theme": "corridor", "w": 3200, "pits": [[640, 150], [1300, 170], [2050, 160], [2700, 140]], "gim": "wind", "foes": {"ptero": 3, "drone": 3, "sniperbot": 2, "shieldbot": 2, "diver": 2}},
+  {"name": "古代文明の制御施設", "theme": "control", "w": 1440, "boss": "overseer", "gim": "laser"},
+  {"name": "時間の止まった旧市街", "theme": "frozen", "w": 3100, "pits": [[950, 110], [2000, 120]], "gim": "time", "foes": {"chrono": 4, "soldier": 2, "golem": 2, "turret": 2, "bomber": 3}},
+  {"name": "中枢防衛機構", "theme": "aegis", "w": 1440, "boss": "aegis", "gim": "laser"},
+  {"name": "古代文明の心臓部への道", "theme": "path", "w": 3400, "pits": [[800, 130], [1650, 150], [2600, 140]], "gim": "pulse", "laser": true, "foes": {"shieldbot": 2, "chrono": 2, "mbeast": 2, "golem": 2, "sniperbot": 2, "bomber": 2, "drone": 2, "soldier": 2}},
+  {"name": "古代文明の心臓部", "theme": "heart", "w": 1440, "boss": "archaeon"}
+]

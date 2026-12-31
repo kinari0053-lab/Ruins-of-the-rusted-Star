@@ -1,0 +1,45 @@
+{
+  "rarity": [{"name": "コモン", "color": "#b4c0bb"}, {"name": "アンコモン", "color": "#63e07a"}, {"name": "レア", "color": "#47c8ff"}, {"name": "エピック", "color": "#c07bff"}, {"name": "レジェンダリー", "color": "#ffae3d"}],
+  "slotNames": {
+    "weapon": "武器",
+    "head": "頭",
+    "body": "胴体",
+    "boots": "靴"
+  },
+  "player": {
+    "hp": 100,
+    "atk": 20,
+    "move": 245,
+    "jump": 640,
+    "crit": 0.05,
+    "critDamage": 1.6,
+    "energyRegen": 14
+  },
+  "upgrades": {
+    "statRarityMultiplier": [1, 1.3, 1.7, 2.2, 3],
+    "equipSlotWeights": {"weapon": 4, "head": 2, "body": 2, "boots": 2},
+    "recentEquipMemory": 10
+  },
+  "enemyScaling": {
+    "hpPerStage": 0.16,
+    "damagePerStage": 0.06,
+    "bossDamagePerStage": 0.03
+  },
+  "bossPace": {
+    "early": [[1.2, 1, 1], [0.82, 0.8, 1], [0.55, 0.62, 0.94]],
+    "late": [[1.2, 1, 1], [0.62, 0.6, 0.92], [0.3, 0.4, 0.84]],
+    "final": [[1.2, 1, 1], [0.7, 0.75, 0.86], [0.42, 0.55, 0.74], [0.3, 0.48, 0.64]]
+  },
+  "telegraphFloor": 0.52,
+  "objectRadius": {
+    "rock": 15,
+    "bomb": 10,
+    "feather": 11,
+    "gear": 21,
+    "spore": 12,
+    "acid": 15,
+    "core": 17,
+    "hand": 32
+  },
+  "flyers": ["drone", "ptero", "lurker"]
+}
